@@ -23,4 +23,9 @@
     <string name="add_to_cart">Sepete Ekle</string>
     <string name="decrease_quantity_desc">Adet azalt</string>
     <string name="increase_quantity_desc">Adet artır</string>
+    <string name="remove_from_cart_desc">Sepetten çıkar</string>
+    <string name="cart_empty_title">Sepetiniz Boş</string>
+    <string name="cart_empty_subtitle">Etkinlikler sekmesinden dilediğiniz etkinliğin biletini sepetinize ekleyebilirsiniz.</string>
+    <string name="cart_total_label">Toplam Tutar</string>
+    <string name="confirm_order">Siparişi Onayla</string>
 </resources>
