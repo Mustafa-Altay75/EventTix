@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">EventTix</string>
+    <string name="nav_events">Etkinlikler</string>
+    <string name="nav_cart">Sepetim</string>
+    <string name="nav_orders">Biletlerim</string>
+    <string name="nav_profile">Profil</string>
+    <string name="events_header_subtitle">Yaklaşan etkinlikleri keşfet ve biletini al</string>
+    <string name="search_events_hint">Etkinlik başlığı ara…</string>
+    <string name="category_all">Tümü</string>
+    <string name="category_seminar">Seminer</string>
+    <string name="category_tournament">Turnuva</string>
+    <string name="category_workshop">Atölye</string>
+    <string name="category_concert">Konser</string>
+    <string name="empty_events_message">Aramanıza uygun etkinlik bulunamadı.</string>
+    <string name="event_poster_desc">Etkinlik afişi</string>
+    <string name="event_detail_title">Etkinlik Detayı</string>
+    <string name="distance_card_title">Etkinliğe Mesafeniz (GPS)</string>
+    <string name="distance_loading">Konumunuz alınıyor…</string>
+    <string name="location_retry">Yenile</string>
+    <string name="weather_card_title">Etkinlik Konumu Hava Durumu</string>
+    <string name="weather_loading">Hava durumu yükleniyor…</string>
+    <string name="about_event_title">Etkinlik Hakkında</string>
+    <string name="add_to_cart">Sepete Ekle</string>
+    <string name="decrease_quantity_desc">Adet azalt</string>
+    <string name="increase_quantity_desc">Adet artır</string>
 </resources>
