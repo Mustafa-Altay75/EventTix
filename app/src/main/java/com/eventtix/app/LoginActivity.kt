@@ -82,6 +82,12 @@ class LoginActivity : AppCompatActivity() {
                     return@addOnSuccessListener
                 }
 
+                // E-posta değişikliği doğrulandıysa Firestore kaydını güncel tut
+                val verifiedAuthEmail = auth.currentUser?.email.orEmpty()
+                if (verifiedAuthEmail.isNotBlank() && !verifiedAuthEmail.equals(user.email, ignoreCase = true)) {
+                    document.reference.update("email", verifiedAuthEmail)
+                }
+
                 if (user.role == "admin") {
                     Toast.makeText(this, "Hoş geldin Admin (${user.fullName})", Toast.LENGTH_SHORT).show()
                     startActivity(Intent(this, AdminActivity::class.java))

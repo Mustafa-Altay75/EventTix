@@ -436,10 +436,11 @@ class EventDetailActivity : AppCompatActivity() {
             "Tarih belirtilmedi"
         }
 
-        binding.ivEventPoster.load(event.imageUrl) {
+        binding.ivEventPoster.load(event.imageUrl.ifBlank { null }) {
             crossfade(true)
             placeholder(R.drawable.ic_event_placeholder)
             error(R.drawable.ic_event_placeholder)
+            fallback(R.drawable.ic_event_placeholder)
         }
 
         val stuPrice = formatShortPrice(event.resolvedStudentPrice())

@@ -52,7 +52,7 @@ object EventSeeder {
 
                     val targetUrl = thematicImageUrls[doc.id]
                     val currentUrl = doc.getString("imageUrl").orEmpty()
-                    if (targetUrl != null && (currentUrl.contains("picsum.photos") || currentUrl.isBlank())) {
+                    if (targetUrl != null && currentUrl.contains("picsum.photos")) {
                         updates["imageUrl"] = targetUrl
                     }
 

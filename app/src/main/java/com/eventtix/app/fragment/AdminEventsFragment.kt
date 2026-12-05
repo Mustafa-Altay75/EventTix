@@ -9,8 +9,11 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
+import com.eventtix.app.R
 import com.eventtix.app.adapter.AdminEventAdapter
 import com.eventtix.app.databinding.DialogAdminEventBinding
 import com.eventtix.app.databinding.FragmentAdminEventsBinding
@@ -150,7 +153,44 @@ class AdminEventsFragment : Fragment() {
             dialogBinding.etVipStock.setText("20")
             dialogBinding.etLatitude.setText("40.7654")
             dialogBinding.etLongitude.setText("29.9408")
+            dialogBinding.etImageUrl.setText(defaultImageForCategory(categories.first()))
             dialogBinding.switchAvailable.isChecked = true
+        }
+
+        fun updatePosterPreview(url: String) {
+            val trimmed = url.trim()
+            dialogBinding.ivPosterPreview.load(trimmed.ifBlank { null }) {
+                crossfade(true)
+                placeholder(R.drawable.ic_event_placeholder)
+                error(R.drawable.ic_event_placeholder)
+                fallback(R.drawable.ic_event_placeholder)
+            }
+            dialogBinding.tvPhotoStatus.text = if (trimmed.isBlank()) {
+                "Fotoğraf kaldırıldı — etkinlik yer tutucu görselle kaydedilecek."
+            } else {
+                "Afiş fotoğrafı aktif. URL değiştirerek güncelleyebilir veya silebilirsiniz."
+            }
+        }
+
+        updatePosterPreview(dialogBinding.etImageUrl.text?.toString().orEmpty())
+
+        dialogBinding.etImageUrl.doAfterTextChanged { editable ->
+            updatePosterPreview(editable?.toString().orEmpty())
+        }
+
+        dialogBinding.btnDefaultImage.setOnClickListener {
+            val selectedCategory = dialogBinding.actvCategory.text?.toString()?.trim().orEmpty()
+                .ifBlank { categories.first() }
+            dialogBinding.etImageUrl.setText(defaultImageForCategory(selectedCategory))
+        }
+
+        dialogBinding.btnRemoveImage.setOnClickListener {
+            dialogBinding.etImageUrl.setText("")
+            Toast.makeText(
+                requireContext(),
+                "Etkinlik fotoğrafı kaldırıldı. Değişikliği uygulamak için Kaydet'e basın.",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         fun updateDateButtonText() {
@@ -269,7 +309,7 @@ class AdminEventsFragment : Fragment() {
 
                 val latitude = latStr.replace(',', '.').toDoubleOrNull() ?: 40.7654
                 val longitude = lngStr.replace(',', '.').toDoubleOrNull() ?: 29.9408
-                val finalImageUrl = rawImageUrl.ifBlank { defaultImageForCategory(category) }
+                val finalImageUrl = rawImageUrl
 
                 val docRef = if (existingEvent != null) {
                     db.collection("events").document(existingEvent.eventId)

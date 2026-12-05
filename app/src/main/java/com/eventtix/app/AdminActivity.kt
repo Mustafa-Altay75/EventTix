@@ -14,6 +14,7 @@ import com.eventtix.app.fragment.AdminAnalyticsFragment
 import com.eventtix.app.fragment.AdminEventsFragment
 import com.eventtix.app.fragment.AdminOrdersFragment
 import com.eventtix.app.fragment.AdminUsersFragment
+import com.eventtix.app.fragment.ProfileFragment
 import com.eventtix.app.util.ThemePreferences
 import com.google.firebase.auth.FirebaseAuth
 
@@ -72,6 +73,7 @@ class AdminActivity : AppCompatActivity() {
                 R.id.admin_nav_events -> AdminEventsFragment()
                 R.id.admin_nav_orders -> AdminOrdersFragment()
                 R.id.admin_nav_users -> AdminUsersFragment()
+                R.id.admin_nav_profile -> ProfileFragment()
                 else -> return@setOnItemSelectedListener false
             }
 

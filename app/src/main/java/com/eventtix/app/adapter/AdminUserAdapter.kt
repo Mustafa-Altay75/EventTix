@@ -11,11 +11,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.eventtix.app.R
 import com.eventtix.app.databinding.ItemAdminUserBinding
 import com.eventtix.app.model.User
+import java.util.Locale
 
 class AdminUserAdapter(
     private val currentAdminUid: String?,
-    private val onToggleUserActive: (User) -> Unit
+    private val onEditUser: (User) -> Unit,
+    private val onToggleUserActive: (User) -> Unit,
+    private val onDeleteUser: (User) -> Unit
 ) : ListAdapter<User, AdminUserAdapter.AdminUserViewHolder>(UserDiffCallback) {
+
+    private val turkishLocale: Locale = Locale.forLanguageTag("tr-TR")
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AdminUserViewHolder {
         val binding = ItemAdminUserBinding.inflate(
@@ -40,6 +45,7 @@ class AdminUserAdapter(
 
             binding.tvFullName.text = user.fullName.ifBlank { "İsimsiz Kullanıcı" }
             binding.tvEmail.text = user.email.ifBlank { "-" }
+            binding.tvWalletText.text = String.format(turkishLocale, "Cüzdan: %,.0f ₺", user.walletBalance)
 
             val isAdmin = user.role.equals("admin", ignoreCase = true)
             binding.tvRoleBadge.text = if (isAdmin) "Admin" else "Kullanıcı"
@@ -61,12 +67,20 @@ class AdminUserAdapter(
                 )
             }
 
+            binding.btnEditUser.setOnClickListener {
+                onEditUser(user)
+            }
+
             if (isSelf) {
                 binding.btnToggleActive.isEnabled = false
                 binding.btnToggleActive.text = "Siz"
-                val color = ContextCompat.getColor(context, R.color.text_secondary)
-                binding.btnToggleActive.setTextColor(color)
-                binding.btnToggleActive.strokeColor = ColorStateList.valueOf(color)
+                val disabledColor = ContextCompat.getColor(context, R.color.text_secondary)
+                binding.btnToggleActive.setTextColor(disabledColor)
+                binding.btnToggleActive.strokeColor = ColorStateList.valueOf(disabledColor)
+
+                binding.btnDeleteUser.isEnabled = false
+                binding.btnDeleteUser.alpha = 0.4f
+                binding.btnDeleteUser.setOnClickListener(null)
             } else {
                 binding.btnToggleActive.isEnabled = true
                 if (user.active) {
@@ -82,6 +96,12 @@ class AdminUserAdapter(
                 }
                 binding.btnToggleActive.setOnClickListener {
                     onToggleUserActive(user)
+                }
+
+                binding.btnDeleteUser.isEnabled = true
+                binding.btnDeleteUser.alpha = 1f
+                binding.btnDeleteUser.setOnClickListener {
+                    onDeleteUser(user)
                 }
             }
         }

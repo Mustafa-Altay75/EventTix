@@ -1,0 +1,364 @@
+{
+  "project": "EventTix",
+  "databaseType": "Cloud Firestore",
+  "exportedAt": "2026-12-05T18:46:52Z",
+  "exportedBy": "admin@gmail.com",
+  "totalDocuments": 18,
+  "documentCounts": {
+    "users": 3,
+    "events": 10,
+    "orders": 5,
+    "reviews": 0,
+    "waitlist_notifications": 0
+  },
+  "collections": {
+    "users": {
+      "2hX9eS4fnlZ68OFi9N2wlADCVAq2": {
+        "uid": "2hX9eS4fnlZ68OFi9N2wlADCVAq2",
+        "createdAt": 1796475783512,
+        "role": "admin",
+        "walletBalance": 1500.0,
+        "active": true,
+        "fullName": "Mustafa Altay",
+        "email": "admin@gmail.com"
+      },
+      "YsV7VIXbS3MTgdLbkmEX0hb2n603": {
+        "favoriteEventIds": [],
+        "uid": "YsV7VIXbS3MTgdLbkmEX0hb2n603",
+        "createdAt": 1796477842551,
+        "role": "user",
+        "active": true,
+        "fullName": "Ahmet yilmaz",
+        "email": "ahmet@gmail.com"
+      },
+      "s6rz7qgrAUfy15Io4uzwsFqn6Td2": {
+        "uid": "s6rz7qgrAUfy15Io4uzwsFqn6Td2",
+        "createdAt": 1796450196255,
+        "role": "user",
+        "walletBalance": 2000.0,
+        "fullName": "Mustafa Altay",
+        "active": true,
+        "email": "mustafaaltay133@gmail.com"
+      }
+    },
+    "events": {
+      "seed_event_01": {
+        "eventId": "seed_event_01",
+        "studentStock": 35,
+        "studentPrice": 292.0,
+        "vipStock": 23,
+        "latitude": 40.7589,
+        "available": true,
+        "standardStock": 60,
+        "description": "Marmara\u0027nın en büyük açık hava rock buluşmasında sevilen yerli gruplar Seka Park sahnesinde buluşuyor.",
+        "title": "Kocaeli Yaz Rock Festivali",
+        "venueName": "Seka Park Açıkhava Sahnesi, Kocaeli",
+        "price": 450.0,
+        "imageUrl": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 720.0,
+        "category": "Konser",
+        "stock": 118,
+        "longitude": 29.9082,
+        "eventDate": 1796883409927
+      },
+      "seed_event_02": {
+        "eventId": "seed_event_02",
+        "studentStock": 19,
+        "studentPrice": 488.0,
+        "vipStock": 13,
+        "latitude": 41.0462,
+        "standardStock": 33,
+        "available": true,
+        "description": "İstanbul Filarmoni Orkestrası ile film müzikleri ve klasik eserlerden oluşan unutulmaz bir açık hava konseri.",
+        "title": "Boğazda Senfoni Gecesi",
+        "venueName": "Harbiye Cemil Topuzlu Açıkhava Tiyatrosu, İstanbul",
+        "price": 750.0,
+        "imageUrl": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 1200.0,
+        "category": "Konser",
+        "stock": 65,
+        "eventDate": 1797488209927,
+        "longitude": 28.9901
+      },
+      "seed_event_03": {
+        "eventId": "seed_event_03",
+        "studentStock": 12,
+        "studentPrice": 208.0,
+        "vipStock": 8,
+        "latitude": 40.9897,
+        "available": true,
+        "standardStock": 20,
+        "description": "Samimi atmosferde canlı caz performansları ve özel doğaçlama seanslarıyla keyifli bir akşam.",
+        "title": "Akustik Caz \u0026 Blues Akşamı",
+        "venueName": "Kadıköy Sahne, İstanbul",
+        "price": 320.0,
+        "imageUrl": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 512.0,
+        "category": "Konser",
+        "stock": 40,
+        "longitude": 29.0258,
+        "eventDate": 1798006609927
+      },
+      "seed_event_04": {
+        "eventId": "seed_event_04",
+        "studentStock": 59,
+        "studentPrice": 98.0,
+        "vipStock": 39,
+        "latitude": 40.7615,
+        "standardStock": 100,
+        "available": true,
+        "description": "Android, Kotlin ve üretken yapay zeka alanındaki güncel mimarilerin sektör liderleri tarafından ele alındığı teknoloji semineri.",
+        "title": "Yapay Zeka ve Mobil Geliştirme Zirvesi",
+        "venueName": "Kocaeli Kongre Merkezi, İzmit",
+        "price": 150.0,
+        "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 240.0,
+        "stock": 198,
+        "category": "Seminer",
+        "eventDate": 1796710609927,
+        "longitude": 29.9197
+      },
+      "seed_event_05": {
+        "eventId": "seed_event_05",
+        "studentPrice": 0.0,
+        "studentStock": 45,
+        "vipStock": 30,
+        "latitude": 40.7852,
+        "available": true,
+        "standardStock": 75,
+        "description": "Modern bulut altyapılarında güvenlik yaklaşımları, sıfır güven mimarisi ve canlı sızma testi demoları.",
+        "title": "Siber Güvenlik ve Bulut Sistemleri Semineri",
+        "venueName": "Bilişim Vadisi Konferans Salonu, Gebze",
+        "price": 0.0,
+        "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 0.0,
+        "stock": 150,
+        "category": "Seminer",
+        "eventDate": 1797229009927,
+        "longitude": 29.5094
+      },
+      "seed_event_06": {
+        "eventId": "seed_event_06",
+        "reservedSeats": [
+          "A2"
+        ],
+        "studentPrice": 143.0,
+        "studentStock": 27,
+        "vipStock": 17,
+        "latitude": 41.0669,
+        "available": true,
+        "standardStock": 45,
+        "description": "Fikirden küresel ürüne uzanan süreçte yatırım alma, büyüme stratejileri ve kullanıcı deneyimi oturumları.",
+        "title": "Girişimcilik ve Ürün Yönetimi Forumu",
+        "venueName": "Zorlu PSM Turkcell Sahnesi, İstanbul",
+        "price": 220.0,
+        "imageUrl": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 352.0,
+        "category": "Seminer",
+        "stock": 89,
+        "eventDate": 1798265809927,
+        "longitude": 29.0173
+      },
+      "seed_event_07": {
+        "eventId": "seed_event_07",
+        "studentPrice": 117.0,
+        "studentStock": 25,
+        "vipStock": 17,
+        "latitude": 41.1095,
+        "available": true,
+        "standardStock": 43,
+        "description": "Üniversite takımlarının kıyasıya mücadele edeceği büyük final etabı, canlı sunum ve ödül töreni.",
+        "title": "Marmara E-Spor Valorant Şampiyonası",
+        "venueName": "Volkswagen Arena, Maslak İstanbul",
+        "price": 180.0,
+        "imageUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 288.0,
+        "stock": 85,
+        "category": "Turnuva",
+        "longitude": 29.0085,
+        "eventDate": 1797056209927
+      },
+      "seed_event_08": {
+        "eventId": "seed_event_08",
+        "studentStock": 14,
+        "studentPrice": 65.0,
+        "vipStock": 9,
+        "latitude": 40.8222,
+        "standardStock": 25,
+        "available": true,
+        "description": "Her yaş kategorisinden sporcuların katılımına açık, ödüllü hızlı satranç turnuvası.",
+        "title": "Kocaeli Açık Satranç Turnuvası",
+        "venueName": "KOÜ Baki Komsuoğlu Kültür ve Kongre Merkezi, Kocaeli",
+        "price": 100.0,
+        "imageUrl": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 160.0,
+        "category": "Turnuva",
+        "stock": 48,
+        "longitude": 29.9217,
+        "eventDate": 1797661009927
+      },
+      "seed_event_09": {
+        "eventId": "seed_event_09",
+        "studentStock": 9,
+        "studentPrice": 182.0,
+        "vipStock": 5,
+        "latitude": 41.0804,
+        "standardStock": 15,
+        "available": true,
+        "description": "Figma ile tasarım sistemi kurma, prototipleme ve kullanıcı testi süreçlerini kapsayan tam günlük uygulamalı atölye.",
+        "title": "Uygulamalı UI/UX Tasarım Atölyesi",
+        "venueName": "Kolektif House Levent, İstanbul",
+        "price": 280.0,
+        "imageUrl": "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 448.0,
+        "category": "Atölye",
+        "stock": 29,
+        "longitude": 29.0114,
+        "eventDate": 1797315409927
+      },
+      "seed_event_10": {
+        "eventId": "seed_event_10",
+        "studentPrice": 254.0,
+        "studentStock": 5,
+        "vipStock": 3,
+        "latitude": 40.7667,
+        "standardStock": 8,
+        "available": true,
+        "description": "Uzman eğitmenler eşliğinde çömlekçi çarkında kendi seramik kupanızı tasarlayıp şekillendirebileceğiniz yaratıcı atölye.",
+        "title": "Seramik ve El Sanatları Atölyesi",
+        "venueName": "İzmit Sanat Sokağı Atölyesi, Kocaeli",
+        "price": 390.0,
+        "imageUrl": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto\u003dformat\u0026fit\u003dcrop\u0026w\u003d900\u0026q\u003d80",
+        "vipPrice": 624.0,
+        "stock": 16,
+        "category": "Atölye",
+        "longitude": 29.9293,
+        "eventDate": 1797833809927
+      }
+    },
+    "orders": {
+      "BORY8oSjU8L6IEPeBa2i": {
+        "totalAmount": 1228.0,
+        "orderId": "BORY8oSjU8L6IEPeBa2i",
+        "userEmail": "ahmet@gmail.com",
+        "userId": "YsV7VIXbS3MTgdLbkmEX0hb2n603",
+        "items": [
+          {
+            "unitPrice": 448.0,
+            "eventId": "seed_event_09",
+            "quantity": 1,
+            "tier": "VIP",
+            "title": "Uygulamalı UI/UX Tasarım Atölyesi",
+            "category": "Atölye"
+          },
+          {
+            "unitPrice": 390.0,
+            "eventId": "seed_event_10",
+            "quantity": 2,
+            "tier": "Standart",
+            "category": "Atölye",
+            "title": "Seramik ve El Sanatları Atölyesi"
+          }
+        ],
+        "orderDate": 1796477885122,
+        "status": "Beklemede"
+      },
+      "ZrxkK8UH54BH3aT151ga": {
+        "totalAmount": 600.0,
+        "orderId": "ZrxkK8UH54BH3aT151ga",
+        "userEmail": "mustafaaltay133@gmail.com",
+        "items": [
+          {
+            "unitPrice": 150.0,
+            "eventId": "seed_event_04",
+            "quantity": 1,
+            "title": "Yapay Zeka ve Mobil Geliştirme Zirvesi"
+          },
+          {
+            "unitPrice": 450.0,
+            "eventId": "seed_event_01",
+            "quantity": 1,
+            "title": "Kocaeli Yaz Rock Festivali"
+          }
+        ],
+        "userId": "s6rz7qgrAUfy15Io4uzwsFqn6Td2",
+        "orderDate": 1796452188487,
+        "status": "Beklemede"
+      },
+      "onLuKF1cGimeLnGxqSzh": {
+        "totalAmount": 700.0,
+        "orderId": "onLuKF1cGimeLnGxqSzh",
+        "userEmail": "mustafaaltay133@gmail.com",
+        "userId": "s6rz7qgrAUfy15Io4uzwsFqn6Td2",
+        "items": [
+          {
+            "unitPrice": 150.0,
+            "eventId": "seed_event_04",
+            "quantity": 1,
+            "title": "Yapay Zeka ve Mobil Geliştirme Zirvesi"
+          },
+          {
+            "unitPrice": 450.0,
+            "eventId": "seed_event_01",
+            "quantity": 1,
+            "title": "Kocaeli Yaz Rock Festivali"
+          },
+          {
+            "unitPrice": 100.0,
+            "eventId": "seed_event_08",
+            "quantity": 1,
+            "title": "Kocaeli Açık Satranç Turnuvası"
+          }
+        ],
+        "orderDate": 1796452542254,
+        "status": "Beklemede"
+      },
+      "qXUDyhaeOdMFyy5kZrXM": {
+        "totalAmount": 100.0,
+        "orderId": "qXUDyhaeOdMFyy5kZrXM",
+        "userEmail": "mustafaaltay133@gmail.com",
+        "orderDate": 1796475371421,
+        "items": [
+          {
+            "unitPrice": 100.0,
+            "eventId": "seed_event_08",
+            "quantity": 1,
+            "title": "Kocaeli Açık Satranç Turnuvası"
+          }
+        ],
+        "userId": "s6rz7qgrAUfy15Io4uzwsFqn6Td2",
+        "status": "Beklemede"
+      },
+      "uRcFOwyvm63nFHi7HSZ0": {
+        "totalAmount": 281.6,
+        "checkedIn": false,
+        "orderId": "uRcFOwyvm63nFHi7HSZ0",
+        "transferredFromEmail": "",
+        "discountAmount": 70.4,
+        "userEmail": "mustafaaltay133@gmail.com",
+        "couponCode": "EVENTTIX20",
+        "orderDate": 1796479418879,
+        "items": [
+          {
+            "unitPrice": 352.0,
+            "venueName": "Zorlu PSM Turkcell Sahnesi, İstanbul",
+            "eventId": "seed_event_06",
+            "quantity": 1,
+            "tier": "VIP",
+            "title": "Girişimcilik ve Ürün Yönetimi Forumu",
+            "category": "Seminer",
+            "seats": [
+              "A2"
+            ],
+            "eventDate": 1798265809927
+          }
+        ],
+        "userId": "s6rz7qgrAUfy15Io4uzwsFqn6Td2",
+        "ticketCode": "EVT-9110",
+        "status": "Beklemede"
+      }
+    },
+    "reviews": {},
+    "waitlist_notifications": {}
+  }
+}

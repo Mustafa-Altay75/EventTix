@@ -61,10 +61,11 @@ class CartAdapter(
 
             binding.btnIncrease.isEnabled = item.seats.isEmpty() && item.quantity < item.maxStock
 
-            binding.ivEventPoster.load(item.imageUrl) {
+            binding.ivEventPoster.load(item.imageUrl.ifBlank { null }) {
                 crossfade(true)
                 placeholder(R.drawable.ic_event_placeholder)
                 error(R.drawable.ic_event_placeholder)
+                fallback(R.drawable.ic_event_placeholder)
             }
 
             binding.btnIncrease.setOnClickListener { onIncrease(item) }

@@ -14,6 +14,10 @@
         android:title="@string/admin_tab_orders" />
     <item
         android:id="@+id/admin_nav_users"
-        android:icon="@drawable/ic_profile"
+        android:icon="@drawable/ic_people"
         android:title="@string/admin_tab_users" />
+    <item
+        android:id="@+id/admin_nav_profile"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/nav_profile" />
 </menu>

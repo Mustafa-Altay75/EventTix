@@ -73,10 +73,11 @@ class AdminEventAdapter(
                 binding.btnToggleAvailable.text = "Satışa Al"
             }
 
-            binding.ivPoster.load(event.imageUrl) {
+            binding.ivPoster.load(event.imageUrl.ifBlank { null }) {
                 crossfade(true)
                 placeholder(R.drawable.ic_event_placeholder)
                 error(R.drawable.ic_event_placeholder)
+                fallback(R.drawable.ic_event_placeholder)
             }
 
             binding.btnEdit.setOnClickListener { onEdit(event) }
