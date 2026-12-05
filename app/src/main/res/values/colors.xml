@@ -2,6 +2,40 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- EventTix Sarı / Altın Tema Paleti (Aydınlık Mod) -->
+    <color name="md_theme_light_primary">#FFD48806</color>
+    <color name="md_theme_light_onPrimary">#FFFFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#FFFFECB3</color>
+    <color name="md_theme_light_onPrimaryContainer">#FF2B1D00</color>
+    <color name="md_theme_light_secondary">#FFE6A800</color>
+    <color name="md_theme_light_onSecondary">#FF1F1600</color>
+    <color name="md_theme_light_secondaryContainer">#FFFFF3C4</color>
+    <color name="md_theme_light_onSecondaryContainer">#FF2B1D00</color>
+    <color name="md_theme_light_tertiary">#FFB45309</color>
+    <color name="md_theme_light_onTertiary">#FFFFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#FFFFE0B2</color>
+    <color name="md_theme_light_onTertiaryContainer">#FF331800</color>
+    <color name="md_theme_light_surface">#FFFFFDF7</color>
+    <color name="md_theme_light_surfaceContainer">#FFFFF8E5</color>
+    <color name="md_theme_light_outline">#FFD6C6A5</color>
+
+    <!-- EventTix Sarı / Altın Tema Paleti (Karanlık Mod) -->
+    <color name="md_theme_dark_primary">#FFFFC436</color>
+    <color name="md_theme_dark_onPrimary">#FF241900</color>
+    <color name="md_theme_dark_primaryContainer">#FF594000</color>
+    <color name="md_theme_dark_onPrimaryContainer">#FFFFE8A3</color>
+    <color name="md_theme_dark_secondary">#FFFFD56B</color>
+    <color name="md_theme_dark_onSecondary">#FF241900</color>
+    <color name="md_theme_dark_secondaryContainer">#FF4A3700</color>
+    <color name="md_theme_dark_onSecondaryContainer">#FFFFECB8</color>
+    <color name="md_theme_dark_tertiary">#FFFFB74D</color>
+    <color name="md_theme_dark_onTertiary">#FF2E1700</color>
+    <color name="md_theme_dark_surface">#FF17140E</color>
+    <color name="md_theme_dark_surfaceContainer">#FF231F16</color>
+    <color name="md_theme_dark_outline">#FF5A513E</color>
+
+    <!-- Durum & Yardımcı Renkler -->
     <color name="stock_available">#FF2E7D32</color>
     <color name="stock_low">#FFEF6C00</color>
     <color name="stock_empty">#FFC62828</color>

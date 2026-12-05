@@ -6,29 +6,53 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Üst Başlık -->
+    <!-- Üst Başlık & Haritada Gör Butonu -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingHorizontal="16dp"
         android:paddingTop="14dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="6dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <TextView
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/events_header_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenMap"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/events_header_subtitle"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="14dp"
+            android:text="Haritada Gör"
+            android:textSize="13sp"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_map"
+            app:iconPadding="6dp"
+            app:iconSize="18dp" />
     </LinearLayout>
 
     <!-- Canlı Arama Kutusu -->
@@ -60,7 +84,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
         android:scrollbars="none">
@@ -112,11 +136,68 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- İçerik Alanı (Liste / Yükleniyor / Boş Durum) -->
+    <!-- Favoriler & Gelişmiş Sıralama Satırı -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="4dp">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipFavoritesOnly"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Favorilerim"
+            app:chipIcon="@drawable/ic_favorite"
+            app:chipIconVisible="true" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRefreshGpsSort"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="38dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Konumu yenile"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            android:visibility="gone"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_my_location"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSort"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
+            android:text="Sırala: Tarih"
+            android:textSize="12sp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_sort"
+            app:iconPadding="6dp"
+            app:iconSize="16dp" />
+    </LinearLayout>
+
+    <!-- İçerik Alanı -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
@@ -125,7 +206,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
+            android:paddingTop="6dp"
             android:paddingBottom="16dp"
             tools:listitem="@layout/item_event" />
 

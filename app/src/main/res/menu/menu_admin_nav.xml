@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/admin_nav_analytics"
+        android:icon="@drawable/ic_analytics"
+        android:title="Analitik" />
+    <item
+        android:id="@+id/admin_nav_events"
+        android:icon="@drawable/ic_events"
+        android:title="@string/admin_tab_events" />
+    <item
+        android:id="@+id/admin_nav_orders"
+        android:icon="@drawable/ic_tickets"
+        android:title="@string/admin_tab_orders" />
+    <item
+        android:id="@+id/admin_nav_users"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/admin_tab_users" />
+</menu>

@@ -61,13 +61,18 @@ class RegisterActivity : AppCompatActivity() {
                     fullName = fullName,
                     email = email,
                     role = "user",
-                    active = true
+                    active = true,
+                    walletBalance = User.DEFAULT_DEMO_BALANCE
                 )
 
                 db.collection("users").document(uid).set(newUser)
                     .addOnSuccessListener {
                         setLoading(false)
-                        Toast.makeText(this, "Kayıt başarılı! Giriş yapabilirsiniz.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Kayıt başarılı! 1.500 ₺ EventTix Cüzdan bakiyesi tanımlandı.",
+                            Toast.LENGTH_LONG
+                        ).show()
                         auth.signOut()
                         finish()
                     }

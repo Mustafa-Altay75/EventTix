@@ -84,7 +84,7 @@ class LoginActivity : AppCompatActivity() {
 
                 if (user.role == "admin") {
                     Toast.makeText(this, "Hoş geldin Admin (${user.fullName})", Toast.LENGTH_SHORT).show()
-                    startActivity(Intent(this, MainActivity::class.java))
+                    startActivity(Intent(this, AdminActivity::class.java))
                 } else {
                     Toast.makeText(this, "Hoş geldin ${user.fullName}", Toast.LENGTH_SHORT).show()
                     startActivity(Intent(this, MainActivity::class.java))

@@ -12,10 +12,15 @@ import com.eventtix.app.fragment.CartFragment
 import com.eventtix.app.fragment.EventsFragment
 import com.eventtix.app.fragment.OrdersFragment
 import com.eventtix.app.fragment.ProfileFragment
+import com.eventtix.app.util.WaitlistHelper
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private var waitlistListeners: List<ListenerRegistration> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +40,17 @@ class MainActivity : AppCompatActivity() {
             binding.bottomNav.selectedItemId = R.id.nav_events
         }
         updateCartBadge()
+        startWaitlistObserver()
+    }
+
+    private fun startWaitlistObserver() {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        waitlistListeners.forEach { it.remove() }
+        waitlistListeners = WaitlistHelper.observeForUser(
+            context = this,
+            db = FirebaseFirestore.getInstance(),
+            uid = uid
+        )
     }
 
     override fun onResume() {
@@ -72,5 +88,11 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
             .commit()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        waitlistListeners.forEach { it.remove() }
+        waitlistListeners = emptyList()
     }
 }

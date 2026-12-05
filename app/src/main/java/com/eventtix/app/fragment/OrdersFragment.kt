@@ -1,23 +1,16 @@
 package com.eventtix.app.fragment
 
-import android.content.res.ColorStateList
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import coil.load
-import com.eventtix.app.R
+import com.eventtix.app.DigitalTicketActivity
 import com.eventtix.app.adapter.OrderAdapter
-import com.eventtix.app.databinding.DialogQrCodeBinding
 import com.eventtix.app.databinding.FragmentOrdersBinding
 import com.eventtix.app.model.Order
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -53,7 +46,7 @@ class OrdersFragment : Fragment() {
 
     private fun setupRecyclerView() {
         orderAdapter = OrderAdapter { order ->
-            showQrCodeDialog(order)
+            startActivity(DigitalTicketActivity.createIntent(requireContext(), order.orderId))
         }
 
         binding.rvOrders.apply {
@@ -109,57 +102,6 @@ class OrdersFragment : Fragment() {
                     binding.rvOrders.visibility = View.VISIBLE
                 }
             }
-    }
-
-    private fun showQrCodeDialog(order: Order) {
-        if (!isAdded) return
-
-        val dialogBinding = DialogQrCodeBinding.inflate(layoutInflater)
-
-        dialogBinding.tvQrStatus.text = order.status
-        val badgeColorRes = if (order.status.equals("Onaylandı", ignoreCase = true)) {
-            R.color.status_approved
-        } else {
-            R.color.status_pending
-        }
-        val badgeColor = ContextCompat.getColor(requireContext(), badgeColorRes)
-        ViewCompat.setBackgroundTintList(
-            dialogBinding.tvQrStatus,
-            ColorStateList.valueOf(badgeColor)
-        )
-
-        dialogBinding.tvQrOrderId.text = "Sipariş Kodu: ${order.orderId}"
-        dialogBinding.tvQrItemsSummary.text = order.items.joinToString(separator = "\n") { item ->
-            "${item.quantity}x ${item.title}"
-        }
-
-        val qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${Uri.encode(order.orderId)}"
-
-        dialogBinding.pbQrLoading.visibility = View.VISIBLE
-        dialogBinding.ivQrCode.load(qrUrl) {
-            crossfade(true)
-            listener(
-                onSuccess = { _, _ ->
-                    dialogBinding.pbQrLoading.visibility = View.GONE
-                },
-                onError = { _, _ ->
-                    dialogBinding.pbQrLoading.visibility = View.GONE
-                    if (isAdded) {
-                        Toast.makeText(
-                            requireContext(),
-                            "QR kod yüklenemedi. İnternet bağlantınızı kontrol edin.",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
-            )
-        }
-
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.qr_dialog_title))
-            .setView(dialogBinding.root)
-            .setPositiveButton("Kapat", null)
-            .show()
     }
 
     private fun setLoading(isLoading: Boolean) {

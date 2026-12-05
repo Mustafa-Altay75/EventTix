@@ -16,7 +16,7 @@ import java.util.Date
 import java.util.Locale
 
 class OrderAdapter(
-    private val onShowQrClick: (Order) -> Unit
+    private val onOpenDigitalTicket: (Order) -> Unit
 ) : ListAdapter<Order, OrderAdapter.OrderViewHolder>(OrderDiffCallback) {
 
     private val turkishLocale: Locale = Locale.forLanguageTag("tr-TR")
@@ -41,14 +41,20 @@ class OrderAdapter(
 
         fun bind(order: Order) {
             val context = binding.root.context
-            val shortCode = order.orderId.take(8).uppercase(Locale.ROOT)
-            binding.tvOrderId.text = "Sipariş #$shortCode"
+            binding.tvOrderId.text = "Bilet #${order.resolvedTicketCode()}"
 
-            binding.tvOrderStatus.text = order.status
-            val badgeColorRes = if (order.status.equals("Onaylandı", ignoreCase = true)) {
-                R.color.status_approved
-            } else {
-                R.color.status_pending
+            val isCancelled = order.status.equals("İptal Edildi", ignoreCase = true)
+            val statusLabel = when {
+                isCancelled -> "İptal Edildi"
+                order.checkedIn -> "Giriş Yapıldı"
+                else -> order.status
+            }
+            binding.tvOrderStatus.text = statusLabel
+            val badgeColorRes = when {
+                isCancelled -> R.color.stock_empty
+                order.checkedIn -> R.color.status_approved
+                order.status.equals("Onaylandı", ignoreCase = true) -> R.color.status_approved
+                else -> R.color.status_pending
             }
             val badgeColor = ContextCompat.getColor(context, badgeColorRes)
             ViewCompat.setBackgroundTintList(
@@ -56,10 +62,15 @@ class OrderAdapter(
                 ColorStateList.valueOf(badgeColor)
             )
 
-            binding.tvOrderDate.text = if (order.orderDate > 0L) {
+            val dateText = if (order.orderDate > 0L) {
                 dateFormatter.format(Date(order.orderDate))
             } else {
                 "Tarih belirtilmedi"
+            }
+            binding.tvOrderDate.text = if (order.transferredFromEmail.isNotBlank()) {
+                "$dateText • Devir: ${order.transferredFromEmail}"
+            } else {
+                dateText
             }
 
             val itemsText = if (order.items.isEmpty()) {
@@ -72,7 +83,13 @@ class OrderAdapter(
                     } else {
                         String.format(turkishLocale, "%.2f ₺", lineTotal)
                     }
-                    "• ${item.quantity}x ${item.title} ($priceText)"
+                    val tierSuffix = if (item.tier.isNotBlank()) " [${item.tier}]" else ""
+                    val seatSuffix = if (item.seats.isNotEmpty()) {
+                        " • Koltuk: ${item.seats.joinToString(", ")}"
+                    } else {
+                        ""
+                    }
+                    "• ${item.quantity}x ${item.title}$tierSuffix$seatSuffix ($priceText)"
                 }
             }
             binding.tvOrderItems.text = itemsText
@@ -83,8 +100,12 @@ class OrderAdapter(
                 String.format(turkishLocale, "%.2f ₺", order.totalAmount)
             }
 
+            binding.btnShowQr.text = "Dijital Bilet"
             binding.btnShowQr.setOnClickListener {
-                onShowQrClick(order)
+                onOpenDigitalTicket(order)
+            }
+            binding.root.setOnClickListener {
+                onOpenDigitalTicket(order)
             }
         }
     }

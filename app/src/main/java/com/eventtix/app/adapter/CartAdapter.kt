@@ -37,7 +37,7 @@ class CartAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: CartItem) {
-            binding.tvTitle.text = item.title
+            binding.tvTitle.text = "${item.title} (${item.tier})"
             binding.tvQuantity.text = item.quantity.toString()
 
             val unitPriceText = if (item.price <= 0.0) {
@@ -45,7 +45,12 @@ class CartAdapter(
             } else {
                 String.format(turkishLocale, "%.2f ₺", item.price)
             }
-            binding.tvUnitPrice.text = "Birim: $unitPriceText • Stok: ${item.maxStock}"
+            val seatText = if (item.seats.isNotEmpty()) {
+                " • Koltuk: ${item.seats.joinToString(", ")}"
+            } else {
+                ""
+            }
+            binding.tvUnitPrice.text = "Katman: ${item.tier}$seatText • Birim: $unitPriceText"
 
             val subtotal = item.price * item.quantity
             binding.tvSubtotal.text = if (subtotal <= 0.0) {
@@ -54,7 +59,7 @@ class CartAdapter(
                 String.format(turkishLocale, "%.2f ₺", subtotal)
             }
 
-            binding.btnIncrease.isEnabled = item.quantity < item.maxStock
+            binding.btnIncrease.isEnabled = item.seats.isEmpty() && item.quantity < item.maxStock
 
             binding.ivEventPoster.load(item.imageUrl) {
                 crossfade(true)
@@ -70,7 +75,7 @@ class CartAdapter(
 
     private object CartDiffCallback : DiffUtil.ItemCallback<CartItem>() {
         override fun areItemsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {
-            return oldItem.eventId == newItem.eventId
+            return oldItem.cartKey() == newItem.cartKey()
         }
 
         override fun areContentsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {

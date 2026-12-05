@@ -43,4 +43,17 @@
     <string name="profile_sign_out">Çıkış Yap</string>
     <string name="profile_deactivate_account">Hesabı Pasifleştir</string>
     <string name="profile_deactivate_hint">Hesabınızı pasifleştirdiğinizde oturumunuz kapatılır ve yönetici yeniden aktif edene kadar giriş yapamazsınız.</string>
+    <string name="admin_panel_title">EventTix Admin Paneli</string>
+    <string name="admin_tab_events">Etkinlikler</string>
+    <string name="admin_tab_orders">Siparişler</string>
+    <string name="admin_tab_users">Kullanıcılar</string>
+    <string name="admin_add_event_desc">Yeni etkinlik ekle</string>
+    <string name="admin_edit">Düzenle</string>
+    <string name="admin_delete">Sil</string>
+    <string name="admin_approve_order">Siparişi Onayla</string>
+    <string name="admin_filter_pending">Beklemede</string>
+    <string name="admin_filter_approved">Onaylandı</string>
+    <string name="admin_empty_events">Kayıtlı etkinlik bulunmuyor.</string>
+    <string name="admin_empty_orders">Gösterilecek sipariş bulunmuyor.</string>
+    <string name="admin_empty_users">Kayıtlı kullanıcı bulunmuyor.</string>
 </resources>

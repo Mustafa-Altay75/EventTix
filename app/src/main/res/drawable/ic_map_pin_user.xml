@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <!-- Yarı saydam mavi hale -->
+    <path
+        android:fillColor="#441E88E5"
+        android:pathData="M14,2a12,12 0 1,0 0,24a12,12 0 1,0 0,-24z" />
+    <!-- Beyaz dış halka -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,6a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
+    <!-- Canlı mavi merkez nokta -->
+    <path
+        android:fillColor="#FF1E88E5"
+        android:pathData="M14,8.5a5.5,5.5 0 1,0 0,11a5.5,5.5 0 1,0 0,-11z" />
+</vector>

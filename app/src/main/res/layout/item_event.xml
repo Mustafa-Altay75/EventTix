@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Afiş + Kategori Rozeti -->
+        <!-- Afiş + Kategori Rozeti + Favori + Mesafe -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="176dp">
@@ -42,6 +42,33 @@
                 android:textSize="12sp"
                 android:textStyle="bold"
                 tools:text="Konser" />
+
+            <ImageButton
+                android:id="@+id/btnFavorite"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_category_badge"
+                android:contentDescription="Favorilere ekle"
+                android:padding="7dp"
+                android:src="@drawable/ic_favorite_border" />
+
+            <TextView
+                android:id="@+id/tvDistanceBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_category_badge"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="4,2 km"
+                tools:visibility="visible" />
         </FrameLayout>
 
         <!-- Bilgi Alanı -->
@@ -137,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    tools:text="Kalan Kontenjan: 45" />
+                    tools:text="Kalan: 45" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
