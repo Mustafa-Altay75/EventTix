@@ -11,7 +11,7 @@ import com.eventtix.app.databinding.ActivityMainBinding
 import com.eventtix.app.fragment.CartFragment
 import com.eventtix.app.fragment.EventsFragment
 import com.eventtix.app.fragment.OrdersFragment
-import com.eventtix.app.fragment.PlaceholderFragment
+import com.eventtix.app.fragment.ProfileFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -59,10 +59,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_events -> EventsFragment()
                 R.id.nav_cart -> CartFragment()
                 R.id.nav_orders -> OrdersFragment()
-                R.id.nav_profile -> PlaceholderFragment.newInstance(
-                    title = getString(R.string.nav_profile),
-                    message = "Profil ve hesap yönetimi ekranı Aşama 5'te eklenecektir."
-                )
+                R.id.nav_profile -> ProfileFragment()
                 else -> return@setOnItemSelectedListener false
             }
 

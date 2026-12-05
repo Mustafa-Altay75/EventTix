@@ -35,4 +35,12 @@
     <string name="qr_dialog_title">Bilet QR Kodu</string>
     <string name="qr_dialog_hint">Etkinlik girişinde bu QR kodu görevliye okutunuz.</string>
     <string name="qr_code_desc">Bilet QR Kodu</string>
+    <string name="profile_subtitle">Hesap bilgileriniz ve oturum ayarlarınız</string>
+    <string name="profile_label_fullname">Ad Soyad</string>
+    <string name="profile_label_email">E-posta Adresi</string>
+    <string name="profile_label_role">Hesap Rolü</string>
+    <string name="profile_label_created_at">Kayıt Tarihi</string>
+    <string name="profile_sign_out">Çıkış Yap</string>
+    <string name="profile_deactivate_account">Hesabı Pasifleştir</string>
+    <string name="profile_deactivate_hint">Hesabınızı pasifleştirdiğinizde oturumunuz kapatılır ve yönetici yeniden aktif edene kadar giriş yapamazsınız.</string>
 </resources>
