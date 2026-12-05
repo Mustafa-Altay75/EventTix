@@ -6,4 +6,6 @@
     <color name="stock_low">#FFEF6C00</color>
     <color name="stock_empty">#FFC62828</color>
     <color name="text_secondary">#FF6B7280</color>
+    <color name="status_pending">#FFED6C02</color>
+    <color name="status_approved">#FF2E7D32</color>
 </resources>

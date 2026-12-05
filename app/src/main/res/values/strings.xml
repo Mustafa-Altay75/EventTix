@@ -28,4 +28,11 @@
     <string name="cart_empty_subtitle">Etkinlikler sekmesinden dilediğiniz etkinliğin biletini sepetinize ekleyebilirsiniz.</string>
     <string name="cart_total_label">Toplam Tutar</string>
     <string name="confirm_order">Siparişi Onayla</string>
+    <string name="orders_subtitle">Satın aldığınız biletler ve sipariş durumları</string>
+    <string name="orders_empty_title">Henüz Biletiniz Yok</string>
+    <string name="orders_empty_subtitle">Sepetinizden sipariş oluşturduğunuzda biletleriniz ve QR kodlarınız burada görünecektir.</string>
+    <string name="show_qr_code">QR Kod Göster</string>
+    <string name="qr_dialog_title">Bilet QR Kodu</string>
+    <string name="qr_dialog_hint">Etkinlik girişinde bu QR kodu görevliye okutunuz.</string>
+    <string name="qr_code_desc">Bilet QR Kodu</string>
 </resources>

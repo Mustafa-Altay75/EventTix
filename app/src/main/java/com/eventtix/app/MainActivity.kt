@@ -10,6 +10,7 @@ import com.eventtix.app.data.CartManager
 import com.eventtix.app.databinding.ActivityMainBinding
 import com.eventtix.app.fragment.CartFragment
 import com.eventtix.app.fragment.EventsFragment
+import com.eventtix.app.fragment.OrdersFragment
 import com.eventtix.app.fragment.PlaceholderFragment
 
 class MainActivity : AppCompatActivity() {
@@ -57,10 +58,7 @@ class MainActivity : AppCompatActivity() {
             val fragment: Fragment = when (item.itemId) {
                 R.id.nav_events -> EventsFragment()
                 R.id.nav_cart -> CartFragment()
-                R.id.nav_orders -> PlaceholderFragment.newInstance(
-                    title = getString(R.string.nav_orders),
-                    message = "Biletlerim ve QR kod ekranı Aşama 4'te eklenecektir."
-                )
+                R.id.nav_orders -> OrdersFragment()
                 R.id.nav_profile -> PlaceholderFragment.newInstance(
                     title = getString(R.string.nav_profile),
                     message = "Profil ve hesap yönetimi ekranı Aşama 5'te eklenecektir."
